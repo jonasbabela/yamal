@@ -1,4 +1,11 @@
-# ITW 2. projekt: Webstránka - Lamine Yamal
+## Disclaimer
+
+Tento projekt vznikol ako súčasť školského zadania a slúži na demonštráciu mojich zručností vo webovom vývoji (HTML, CSS, JavaScript). Ide o nekomerčný projekt vytvorený na vzdelávacie účely.
+
+Z dôvodu autorských práv boli pôvodne použité obrázky odstránené a v aktuálnej verzii projektu chýbajú.
+
+
+# Webstránka - Lamine Yamal
 - Umelá inteligencia bola použitá minimálne, predovšetkým na konzultačné účely, vysvetlenie technických konceptov a pomoc pri generovaní textového obsahu v sekcii #ABOUT.
 
 ## Technická špecifikácia
