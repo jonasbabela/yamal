@@ -25,7 +25,7 @@ Z dôvodu autorských práv boli pôvodne použité obrázky odstránené a v ak
 
 ### #AWARDS (Úspechy)
 - Mechanizmus inšpirovaný rôznymi novinárskymi webmi s točiacimi sa správami 
-- Zdroj väčšiny informácii a obrázkov: https://www.transfermarkt.com/lamine-yamal/erfolge/spieler/937958
+- Zdroj informácii: https://www.transfermarkt.com/lamine-yamal/erfolge/spieler/937958
 
 ### #OUTFITS (Móda)
 - Zdroj informácii, obrázkov a inšpirácia: https://whatsonthestar.com/artist/lamine-yamal
