@@ -1,0 +1,586 @@
+:root {
+    --font-heading: 'Alfa Slab One';
+    --font-scribble: 'Reenie Beanie';
+    --font-graphics: 'League Gothic';
+
+    --color-blue: #073AFFFF;
+    --color-red: #A50044;
+    --color-laliga: #FF4B44;
+    --color-ucl: #0E1E5B;
+    --color-spain: #F1BF00;
+
+    --fade: repeating-linear-gradient(110deg, var(--color-red)  0%, var(--color-blue) 100%);
+
+    --shadow: 0px 0px 10px black;
+}
+
+*, *::after, *::before {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-image: var(--fade);
+}
+
+a {
+    text-decoration: none;
+}
+
+body #page {
+    position: relative;
+
+    width: 80%;
+
+    margin-right: auto;
+    margin-left: auto;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+
+    background-color: white;
+    box-shadow: var(--shadow);
+}
+
+/*---------HEADER----------*/
+header {
+    height: 27vw;
+
+    padding-left: 1rem;
+
+    background-image: url(./img/header_alt.jpg);
+    background-size: 100%;
+    background-repeat: no-repeat;
+
+    background-color: black;
+}
+
+/*Title*/
+header h1 {
+    font-family: var(--font-heading);
+    position: relative;
+    z-index: 1;
+    color: white;
+    font-size: 10vw;
+}
+
+header h1 a {
+    color: white;
+}
+
+/*Starboy*/
+header h1::after {
+    content: "Starboy";
+    font-family: var(--font-scribble);
+    font-size: 4vw;
+    
+    /*Text with gradient*/
+    background: var(--fade);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    position: absolute;
+    left: 1vw;
+    top: 11vw;
+}
+
+
+/*------NAVIGATION-------*/
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
+    box-shadow: var(--shadow);
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+    background-color: black;
+    list-style-type: none;
+
+    width: 100%;
+    height: 5vw;
+}
+
+nav ul a {
+    text-decoration: none;
+    color: white;
+    z-index: 1000;
+}
+
+nav ul li {
+    font-family: var(--font-graphics);
+    font-size: 4vw;
+    width: 100%;
+
+    text-align: center;
+} 
+
+/*Makes links colorful when hovered above*/
+nav ul li:hover {
+    background-image: var(--fade);
+    box-shadow: inset 0px 0px 10px black;
+}
+
+
+/*-------------SECTIONS---------------*/
+
+h2 {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    text-align: center;
+    margin: 2rem;
+}
+
+@media only screen and (max-width: 1200px) { h2 {font-size: 2rem;} }
+@media only screen and (max-width: 768px) { h2 {font-size: 1.5rem;} }
+
+
+#page > section {
+    padding-top: 4rem;
+    padding-bottom: 2rem;
+    box-shadow: var(--shadow);
+}
+
+p {
+    font-size: large;
+}
+
+/*--------ABOUT---------*/
+
+section#about {
+    display: grid;
+    grid-template-areas: 
+                "title title"
+                "text image";
+    
+    gap: 2rem;
+    padding-right: 2rem;
+    padding-left: 2rem;
+}
+
+section#about h2 {
+    grid-area: title;
+    margin: 0;
+}
+
+section#about div.text {
+    grid-area: text;
+    text-align: justify;
+    columns: 2;
+}
+
+@media only screen and (max-width: 1200px) {
+  section#about {
+    grid-template-areas: 
+                        "title"
+                        "text"
+                        "image";
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  section#about {
+    grid-template-areas: 
+                        "title"
+                        "text"
+                        "image";
+  }
+  
+  section#about div.text {columns: 1;}
+}
+
+section#about div.text h3 {
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+    font-family: var(--font-scribble);
+    font-size: xx-large;
+
+    /*Text with gradient*/
+    background: var(--fade);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/*Photo changes with hover*/
+section#about div.wrapper {
+    grid-area: image;
+
+    background-image: url(./img/about_chg.jpg);
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+section#about .wrapper img {
+    width: 100%;
+}
+
+section#about img:hover {
+    opacity: 0;
+    transition: 2s;
+}
+
+/*----------------STATS--------------------*/
+section#stats {
+    background-image: url(./img/header.jpg);
+    background-color: black;
+}
+
+section#stats h2 {
+    color: white;
+    background-color: black;
+}
+
+section#stats div.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin: 2rem;
+}
+
+/*Button*/
+section#stats div.buttons button {
+    font-family: var(--font-graphics);
+    font-size: 3vw;
+    text-transform: uppercase;
+    color: white;
+
+    padding: 1rem;
+
+    box-shadow: 0px 0px 10px white;
+    border: none;
+    cursor: pointer;
+}
+
+@media only screen and (max-width: 1200px) { 
+    section#stats div.buttons button img {
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+        margin-bottom: 0.5rem;
+    }
+}
+
+section#stats div.buttons button:hover {
+    box-shadow: 0px 0px 10px black;
+    transition: 0.5s;
+}
+
+section#stats div.buttons button.laliga {background-color: var(--color-laliga);}
+section#stats div.buttons button.ucl {background-color: var(--color-ucl);}
+section#stats div.buttons button.spain {background-color: var(--color-spain);}
+
+/*Boxes with statistics*/
+section#stats div.box {
+    display: none; /*Changes to grid using javascript after pressing one button*/
+    grid-template-areas: 
+                    "stats photo";
+    padding: 2rem;
+    padding-bottom: 0;
+    margin: 2rem;
+    box-shadow: inset var(--shadow);
+    background-image: var(--fade);
+}
+
+section#stats div.box div.numbers {
+    grid-area: stats;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+}
+
+section#stats div.box div.numbers p {
+    color: white;
+    font-family: var(--font-graphics);
+    font-size: 6vw;
+}
+
+section#stats div.box img {
+    grid-area: photo;
+    max-width: 400px;
+    width: 100%;
+}
+
+
+
+/*----------------GOALS-------------------*/
+
+section#goals div.videos {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-areas: 
+                "vid1 vid2 vid3";
+    gap: 1rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+}
+
+@media only screen and (max-width: 768px) {
+    section#goals div.videos {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+                        "vid1"
+                        "vid2"
+                        "vid3";
+    }
+}
+
+section#goals div.videos div {
+    filter: grayscale(100);
+}
+
+section#goals div.videos div:hover {
+    filter: grayscale(0);
+    transition: 0.5s;
+}
+
+
+section#goals div.videos video {
+    width: 100%;
+    box-shadow: var(--shadow);
+}
+
+section#goals div.videos div.laliga {grid-area: vid1;}
+section#goals div.videos div.ucl {grid-area: vid2;}
+section#goals div.videos div.spain {grid-area: vid3;}
+
+section#goals div.videos h3 {
+    font-family: var(--font-graphics);
+    text-align: center;
+    font-size: xx-large; 
+
+    /*Text with gradient*/
+    background-image: var(--fade);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+@media only screen and (max-width: 1200px) { section#goals div.videos h3 {font-size: x-large;}}
+@media only screen and (max-width: 768px) { section#goals div.videos h3 {font-size: xx-large;}}
+
+
+section#goals div.videos div p {
+    opacity: 0;
+    text-align: center;
+    margin-left: 1rem;
+    margin-right: 1rem;
+}
+
+section#goals div.videos div:has(:hover) p {
+    opacity: 1;
+    transition: 1s;
+}
+
+
+/*-----------AWARDS--------------*/
+
+/*Scrolling effect*/
+@keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-55%); }
+}
+
+section#awards {
+    background-image: url(./img/header.jpg);
+    background-color: black;
+}
+
+section#awards h2 {
+    color: white;
+    background-color: black;
+}
+
+section#awards div.wrapper {
+    display: flex;
+    overflow: hidden;
+    width: 100%;
+
+    box-shadow: var(--shadow);
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+
+    background-color: white;
+}
+
+section#awards div.trophies {
+    display: flex;
+    white-space: nowrap;
+    animation: scroll 40s linear infinite;
+}
+
+section#awards div.trophies > div {
+    display: contents;
+}
+
+section#awards div.trophy {
+    text-align: center;
+}
+
+section#awards div.trophy h3 {
+    font-family: var(--font-graphics);
+    font-size: xx-large;
+
+    /*Text with gradient*/
+    background: var(--fade);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/*---------OUTFITS--------------*/
+
+.icon {
+    width: 1rem;
+    height: 1rem;
+    vertical-align: -0.1em;
+}
+
+section#outfits {
+    padding-left: 2rem;
+    padding-right: 2rem;
+
+    position: relative;
+    z-index: 1;
+}
+
+section#outfits div.boxes {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+section#outfits div.boxes div.box {
+    display: grid;
+    grid-template-areas: 
+                    "image"
+                    "items";
+    gap: 1rem;
+    
+    width: 25%;
+    padding: 1rem;
+}
+
+@media only screen and (max-width: 1200px) { 
+    section#outfits div.boxes div.box {width: 50%;} }
+
+@media only screen and (max-width: 768px) { 
+    section#outfits div.boxes div.box {width: 100%;} }
+
+
+
+section#outfits div.boxes div.box > img {
+    grid-area: image;
+    width: 90%;
+    margin-bottom: 10%;
+
+    box-shadow: var(--shadow);
+}
+
+section#outfits div.boxes div.box > img:hover {
+    width: 100%;
+    margin-bottom: 0;
+    transition: 1s;
+}
+
+
+section#outfits div.boxes div.box div.items {
+    grid-area: items;
+    display: flex;
+    flex-direction: column;
+
+    gap: 1rem;
+}
+
+section#outfits h3 {
+    color: black;
+    font-family: var(--font-scribble);
+    font-size: x-large;
+}
+
+section#outfits h3:hover {
+    /*Text with gradient*/
+    background-image: var(--fade);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    transition: 0.5s;
+}
+
+/*----------FOOTER-------------*/
+footer {
+    display: grid;
+    grid-template-areas: 
+                    "year mid develop";
+    gap: 1rem;
+
+    padding: 2rem;
+    padding-bottom: 1rem;
+    align-items: end;
+
+    background-image: url(./img/header_alt.jpg);
+    background-position: bottom;
+
+    background-color: black;
+}
+
+@media screen and (max-width: 768px) {
+    
+    footer {
+        grid-template-areas: 
+                        "mid mid"
+                        "year develop";
+    }
+
+    footer h1 {font-size: xx-large;}
+}
+
+footer .year {
+    grid-area: year;
+    text-align: left;
+
+}
+
+footer .mid {
+    grid-area: mid;
+    text-align: center;
+}
+
+footer .mid iframe {
+    width: 100%;
+    border: none;
+}
+
+footer .develop {
+    grid-area: develop;
+    text-align: right;
+}
+
+footer .develop, footer .year {
+    font-family: var(--font-graphics);
+    font-size: x-large;
+}
+
+footer * {
+    display: block;
+    color: white;
+}
+
+footer h1 {
+    font-size: 5vw;
+    font-family: var(--font-heading);
+
+    /*Text with gradient*/
+    background: var(--fade);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+footer .mid span {
+    font-style: italic;
+}
